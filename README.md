@@ -1,4 +1,4 @@
-# ⚡ ElectroSage – Electronics Book Assistant
+# ElectroSage – Electronics Book Assistant
 
 A grounded Retrieval-Augmented Generation (RAG) assistant for the **EDIO Labs AI & Research Internship Challenge**, answering electronics engineering questions strictly from two provided textbooks:
 
@@ -34,7 +34,7 @@ flowchart LR
   - `src/math_engine/sympy_solver.py`: Safe SymPy equation/expression solver (`parse_expr`, no `eval()`) with engineering unit-suffix normalization and step-by-step derivations.
   - `src/llm/prompts.py`, `src/llm/gemini_client.py`: Strictly grounded `google-genai` QA requiring `[<Book Title>, PDF p. <pdf_page>]` inline citations, SymPy tool-calling for calculations, and explicit abstention when evidence is missing.
   - `src/evaluation/eval_dataset.json`, `src/evaluation/run_eval.py`: 12 manually verified evaluation questions across both textbooks comparing Vector-only vs. Hybrid (+ Rerank) Top-5 hit rate.
-  - `app.py`: Streamlit UI with Textbook Q&A, cited passage viewer, SymPy Calculator tab, and Retrieval Evaluation dashboard.
+  - `app.py`: Clean Streamlit UI with two primary tabs (`Textbook Q&A` with cited passages & SymPy steps, and `SymPy Calculator` with manual + optional auto-verified formula citations).
 
 ---
 
@@ -73,16 +73,23 @@ This extracts 374 pages (666 chunks) from *Fiore – DC Electrical Circuit Analy
 
 ---
 
-## Retrieval Evaluation Results (12 Verified Questions)
+## Retrieval Evaluation Methodology & Benchmark Results
 
-Evaluated on 12 manually verified questions (7 from *Fiore – DC Electrical Circuit Analysis*, 5 from *Fiore – Semiconductor Devices*) using Top-5 PDF page hit rate (`src/evaluation/run_eval.py`):
+### Methodology
+- **Dataset (`src/evaluation/eval_dataset.json`):** 12 manually verified textbook questions with ground-truth book IDs and exact 1-based PDF page ranges (7 from *Fiore – DC Electrical Circuit Analysis*: Resistor Color Code, Ohm's Law, KVL, Superposition, Thévenin's Theorem, Maximum Power Transfer, Mesh Analysis; 5 from *Fiore – Semiconductor Devices*: Silicon PN Junction Barrier Potential, Zener Diode, BJT Collector Curves, JFET Internals, DE-MOSFET).
+- **Metric:** **Top-5 PDF Page Hit Rate** — a query counts as a hit if at least one of the top-5 retrieved chunks matches both `expected_book_id` and `expected_pdf_pages`.
+- **Compared Pipelines (`src/evaluation/run_eval.py`):**
+  1. **Vector-Only Baseline:** Dense `BAAI/bge-small-en-v1.5` + `FAISS IndexFlatIP` (`k=5`).
+  2. **Hybrid + Cross-Encoder Rerank:** Dense FAISS + `BM25Okapi` fused via Reciprocal Rank Fusion (`RRF_K=60`, top-15 candidates) and reranked to top-5 using `cross-encoder/ms-marco-MiniLM-L-6-v2` blended with normalized RRF consensus (`0.35 * norm_rrf + 0.65 * ce_prob`).
+
+### Benchmark Results (12 Verified Questions)
 
 | Method | Top-5 Hits | Top-5 Hit Rate |
 |---|---|---|
 | **Vector-Only Baseline** (`BAAI/bge-small-en-v1.5` + FAISS) | 12 / 12 | **100.0%** |
 | **Hybrid + Cross-Encoder Rerank** (RRF Top-15 → `ms-marco-MiniLM-L-6-v2` + RRF blend Top-5) | 12 / 12 | **100.0%** |
 
-> **Tuning Note (`q07`, Mesh Analysis + KVL):** Pure Cross-Encoder ordering initially ranked `fiore_dc` pp. 82–83 (*3.6 KVL*) above p. 229 (*7.3 Mesh Analysis*) even though both FAISS and BM25 ranked p. 229 at `#2`. Blending normalized RRF consensus with Cross-Encoder probability (`0.35 * norm_rrf + 0.65 * ce_prob`) preserves dual-retriever consensus and raises Hybrid + Rerank Top-5 hit rate from `11/12` (`91.7%`) to `12/12` (`100.0%`).
+> **Tuning Note (`q07`, Mesh Analysis + KVL):** Pure Cross-Encoder ordering initially ranked `fiore_dc` pp. 82–83 (*3.6 KVL*) above p. 229 (*7.3 Mesh Analysis*) even though both FAISS and BM25 ranked p. 229 at `#2`, yielding `11/12` (`91.7%`). Blending normalized RRF consensus with Cross-Encoder probability (`0.35 * norm_rrf + 0.65 * ce_prob`) preserves dual-retriever consensus and raises Hybrid + Rerank Top-5 hit rate from `11/12` (`91.7%`) to `12/12` (`100.0%`).
 
 ---
 
