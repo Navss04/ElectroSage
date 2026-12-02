@@ -88,13 +88,6 @@ This extracts 374 pages (666 chunks) from *Fiore – DC Electrical Circuit Analy
 
 ---
 
-## Application Screenshots
-
-- **Textbook Q&A:** `[Screenshot to be added]` — Grounded answers with inline `[Book Title, PDF p. X]` citations, SymPy calculation steps, and expandable source passages.
-- **SymPy Calculator:** `[Screenshot to be added]` — Standalone symbolic and numerical solver with manual and optional auto-verified textbook formula citations.
-
----
-
 ## Retrieval Evaluation Methodology & Benchmark Results
 
 ### Methodology
