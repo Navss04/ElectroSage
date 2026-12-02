@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q01",
+    "question": "How is the four-band resistor color code read to determine resistance and tolerance?",
+    "expected_book_id": "fiore_dc",
+    "expected_pdf_pages": [52, 53, 54],
+    "topic": "Resistor Color Code"
+  },
+  {
+    "id": "q02",
+    "question": "What does Ohm's law state and how are voltage, current, and resistance related?",
+    "expected_book_id": "fiore_dc",
+    "expected_pdf_pages": [78, 79, 80, 81],
+    "topic": "Ohm's Law"
+  },
+  {
+    "id": "q03",
+    "question": "State Kirchhoff's Voltage Law (KVL) for a closed series loop.",
+    "expected_book_id": "fiore_dc",
+    "expected_pdf_pages": [82, 83],
+    "topic": "Kirchhoff's Voltage Law"
+  },
+  {
+    "id": "q04",
+    "question": "What is the Superposition Theorem and how are independent sources handled when applying it?",
+    "expected_book_id": "fiore_dc",
+    "expected_pdf_pages": [177, 178, 179],
+    "topic": "Superposition Theorem"
+  },
+  {
+    "id": "q05",
+    "question": "Explain Thevenin's theorem and how Vth and Rth are found for a DC network.",
+    "expected_book_id": "fiore_dc",
+    "expected_pdf_pages": [181, 182, 183],
+    "topic": "Thevenin's Theorem"
+  },
+  {
+    "id": "q06",
+    "question": "Under what condition does the Maximum Power Transfer Theorem deliver maximum power to a DC load?",
+    "expected_book_id": "fiore_dc",
+    "expected_pdf_pages": [188, 189, 190],
+    "topic": "Maximum Power Transfer"
+  },
+  {
+    "id": "q07",
+    "question": "How does mesh analysis formulate loop equations using Kirchhoff's Voltage Law?",
+    "expected_book_id": "fiore_dc",
+    "expected_pdf_pages": [229, 230, 231],
+    "topic": "Mesh Analysis"
+  },
+  {
+    "id": "q08",
+    "question": "What is the barrier potential of a forward-biased silicon PN junction diode?",
+    "expected_book_id": "fiore_semi",
+    "expected_pdf_pages": [31, 32, 33, 55, 62],
+    "topic": "PN Junction Barrier Potential"
+  },
+  {
+    "id": "q09",
+    "question": "How does a Zener diode operate in reverse breakdown for voltage regulation?",
+    "expected_book_id": "fiore_semi",
+    "expected_pdf_pages": [47, 48, 49],
+    "topic": "Zener Diode"
+  },
+  {
+    "id": "q10",
+    "question": "What is the relationship between collector current IC and base current IB in BJT collector curves?",
+    "expected_book_id": "fiore_semi",
+    "expected_pdf_pages": [95, 96, 97],
+    "topic": "BJT Collector Curves"
+  },
+  {
+    "id": "q11",
+    "question": "Describe the internal structure and pinch-off operation of an N-channel JFET.",
+    "expected_book_id": "fiore_semi",
+    "expected_pdf_pages": [267, 268, 269],
+    "topic": "JFET Internals"
+  },
+  {
+    "id": "q12",
+    "question": "How does a DE-MOSFET operate in both depletion and enhancement modes?",
+    "expected_book_id": "fiore_semi",
+    "expected_pdf_pages": [326, 327, 328],
+    "topic": "DE-MOSFET"
+  }
+]

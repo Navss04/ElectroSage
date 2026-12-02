@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Environment & secrets
+.env
+
+# Textbooks & archives (exclude from Git)
+*.pdf
+*.zip
+EDIO_SVCE_Challenge_Complete/
+
+# Generated data & indexes
+data/processed/
+data/indexes/
+data/eval_results.json
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.pytest_cache/
