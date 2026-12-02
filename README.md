@@ -7,13 +7,6 @@ ElectroSage is a grounded Retrieval-Augmented Generation (RAG) assistant for the
 
 ---
 
-## Project Demo
-
-- **Short Demo Video:** `[Demo video link to be added]`
-- **Showcased Workflows:** Grounded textbook Q&A with `[Book Title, PDF p. X]` citations, SymPy-verified numerical problem solving, out-of-scope abstention, and standalone SymPy formula calculation with manual and auto-verified textbook citations.
-
----
-
 ## Key Features
 
 - **Page-Accurate PDF Extraction:** PyMuPDF extracts text with exact 1-based `pdf_page` and section metadata while ensuring chunks never span across pages.
@@ -121,11 +114,3 @@ This extracts 374 pages (666 chunks) from *Fiore – DC Electrical Circuit Analy
 Both pipelines achieve **12/12 (100.0%)** Top-5 hit rate on this 12-question benchmark; Hybrid + Cross-Encoder additionally incorporates BM25 keyword matching and dual-retriever consensus for exact formula and symbol queries.
 
 > **Retrieval Improvement & `q07` Ranking Adjustment:** On `q07` (*Mesh Analysis + KVL*), `Fiore – DC Electrical Circuit Analysis` p. 229 (*7.3 Mesh Analysis*) ranked `#2` in both FAISS and BM25 (`RRF #2`), but pure Cross-Encoder ordering initially ranked pp. 82–83 (*3.6 KVL*) and exercise pages higher, dropping Hybrid + Rerank to `11/12` (`91.7%`). Blending normalized RRF consensus with Cross-Encoder probability (`0.35 * norm_rrf + 0.65 * ce_prob`) preserves dual-retriever consensus and restores Hybrid + Rerank to `12/12` (`100.0%`).
-
----
-
-## Future Enhancements
-
-- Support multi-turn conversational memory across follow-up circuit analysis questions.
-- Add visual bounding-box highlighting on rendered textbook pages for cited passages.
-- Expand the evaluation dataset with multi-step numerical derivation benchmarks.
